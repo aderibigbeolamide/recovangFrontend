@@ -74,7 +74,7 @@ export default function SuperAdminStaff() {
       key: "role",
       header: "Role",
       render: (r) => {
-        const isSuper = r.role === "super_admin" || r.role === "SUPER_ADMIN";
+        const isSuper = r.role === "super_admin" || (r.role as string) === "SUPER_ADMIN";
         return isSuper ? (
           <span className="badge inline-flex items-center gap-1 bg-charcoal text-white"><ShieldCheck size={11} /> Super Admin</span>
         ) : (
@@ -122,7 +122,7 @@ export default function SuperAdminStaff() {
       header: "Manage",
       className: "text-right",
       render: (r) => {
-        const isSuper = r.role === "super_admin" || r.role === "SUPER_ADMIN";
+        const isSuper = r.role === "super_admin" || (r.role as string) === "SUPER_ADMIN";
         return (
           <div className="inline-flex gap-1">
             <button
@@ -177,7 +177,6 @@ export default function SuperAdminStaff() {
           columns={columns}
           rowKey={(r) => r.id}
           pageSize={10}
-          isLoading={isLoading}
           filterOptions={[
             { label: "Active", value: "active" },
             { label: "Invited", value: "invited" },

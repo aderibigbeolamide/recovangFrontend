@@ -67,7 +67,7 @@ function HeroSection() {
         src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=1800&q=80"
         alt="Recycling infrastructure in Lagos, Nigeria"
         className="absolute inset-0 h-full w-full object-cover opacity-40"
-        fetchpriority="high"
+        fetchPriority="high"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/60 to-charcoal/20" />
       <div className="relative container-page pb-20 pt-32">

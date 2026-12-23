@@ -71,7 +71,7 @@ function HeroSection() {
         src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1800&q=80"
         alt="Collector on street with recyclable materials"
         className="absolute inset-0 h-full w-full object-cover opacity-35"
-        fetchpriority="high"
+        fetchPriority="high"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/70 to-charcoal/30" />
       <div className="relative container-page pb-20 pt-32">

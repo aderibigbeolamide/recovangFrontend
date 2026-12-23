@@ -92,6 +92,12 @@ export const adminService = {
   getBrandSustainability: (id: string) =>
     api.get(`/admin/brands/${id}/sustainability`),
 
+  exportBrandImpactPdf: (id: string) =>
+    api.get(`/admin/brands/${id}/impact-pdf`, { responseType: "blob" }),
+
+  exportBrandAudit: (id: string) =>
+    api.get(`/admin/brands/${id}/audit-export`, { responseType: "blob" }),
+
   getBrands: () => api.get("/admin/brands"),
 
   getAgentInviteRequests: () => api.get("/admin/agents/invite-requests"),

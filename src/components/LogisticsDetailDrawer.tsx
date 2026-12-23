@@ -15,7 +15,7 @@ interface LogisticsDetailDrawerProps {
 }
 
 export function LogisticsDetailDrawer({ partner, onClose }: LogisticsDetailDrawerProps) {
-  const [activeTab, setActiveTab] = useState<"overview" | "docs" | "trips">("overview");
+  const [activeTab, setActiveTab] = useState<"overview" | "financials" | "docs" | "trips">("overview");
   const toggleMutation = useTogglePartnerAvailability();
 
   if (!partner) return null;

@@ -2,18 +2,76 @@ import { useState } from "react";
 import { 
   Building2, Leaf, Trees, Wind, Zap, BarChart3, 
   Download, Globe, Target, ArrowUpRight, CheckCircle2,
-  Calendar, MapPin
+  Calendar, MapPin, Loader2
 } from "lucide-react";
 import { PageHeader, KPICard, StatusPill } from "@/components/ui";
 import { useAdminBrands, useBrandSustainability } from "@/hooks/useAdmin";
+import { adminService } from "@/services/admin";
+import toast from "react-hot-toast";
 import { formatKg, formatNumber } from "@/lib/cn";
 
 export default function BrandImpact() {
   const [selectedBrandId, setSelectedBrandId] = useState<string | null>(null);
+  const [isExportingPdf, setIsExportingPdf] = useState(false);
+  const [isDownloadingAudit, setIsDownloadingAudit] = useState(false);
   const { data: brandsData, isLoading: brandsLoading } = useAdminBrands();
   const { data: report, isLoading } = useBrandSustainability(selectedBrandId);
 
   const brands = Array.isArray(brandsData) ? brandsData : [];
+
+  const handleExportPdf = async () => {
+    if (!selectedBrandId) {
+      toast.error("Please select a partner brand first.");
+      return;
+    }
+    const brandName = report?.brandName || "Brand";
+    try {
+      setIsExportingPdf(true);
+      toast.loading("Generating impact PDF...", { id: "export-pdf" });
+      const res = await adminService.exportBrandImpactPdf(selectedBrandId);
+      const blob = new Blob([res.data], { type: "application/pdf" });
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.setAttribute("download", `recovang-impact-report-${brandName.toLowerCase().replace(/[^a-z0-9]/g, "-")}.pdf`);
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.URL.revokeObjectURL(url);
+      toast.success("Impact PDF exported successfully!", { id: "export-pdf" });
+    } catch (err: any) {
+      toast.error(err.response?.data?.message || "Failed to export PDF", { id: "export-pdf" });
+    } finally {
+      setIsExportingPdf(false);
+    }
+  };
+
+  const handleDownloadAudit = async () => {
+    if (!selectedBrandId) {
+      toast.error("Please select a partner brand first.");
+      return;
+    }
+    const brandName = report?.brandName || "Brand";
+    try {
+      setIsDownloadingAudit(true);
+      toast.loading("Preparing audit export...", { id: "export-audit" });
+      const res = await adminService.exportBrandAudit(selectedBrandId);
+      const blob = new Blob([res.data], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.setAttribute("download", `recovang-audit-${brandName.toLowerCase().replace(/[^a-z0-9]/g, "-")}.xlsx`);
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.URL.revokeObjectURL(url);
+      toast.success("Audit dossier downloaded successfully!", { id: "export-audit" });
+    } catch (err: any) {
+      toast.error(err.response?.data?.message || "Failed to download audit", { id: "export-audit" });
+    } finally {
+      setIsDownloadingAudit(false);
+    }
+  };
 
   return (
     <>
@@ -22,8 +80,13 @@ export default function BrandImpact() {
         title="Brand Impact & Transparency"
         subtitle="Real-time environmental impact tracking and sustainability reporting for EPR partners."
         actions={
-          <button className="btn-outline gap-2">
-            <Download size={14} /> Export Impact PDF
+          <button 
+            onClick={handleExportPdf}
+            disabled={isExportingPdf || !selectedBrandId}
+            className="btn-outline gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {isExportingPdf ? <Loader2 size={14} className="animate-spin" /> : <Download size={14} />} 
+            {isExportingPdf ? "Exporting PDF..." : "Export Impact PDF"}
           </button>
         }
       />
@@ -185,8 +248,13 @@ export default function BrandImpact() {
                   <h3 className="font-black text-lg flex items-center gap-2 uppercase tracking-tight">
                     <MapPin size={20} className="text-primary" /> Regional Impact Distribution
                   </h3>
-                  <button className="text-xs font-bold text-primary flex items-center gap-1">
-                    Download Full Audit <Download size={12} />
+                  <button 
+                    onClick={handleDownloadAudit}
+                    disabled={isDownloadingAudit || !selectedBrandId}
+                    className="text-xs font-bold text-primary flex items-center gap-1 hover:underline disabled:opacity-50"
+                  >
+                    {isDownloadingAudit ? <Loader2 size={12} className="animate-spin" /> : <Download size={12} />}
+                    {isDownloadingAudit ? "Downloading..." : "Download Full Audit"}
                   </button>
                 </div>
                 <div className="space-y-4">

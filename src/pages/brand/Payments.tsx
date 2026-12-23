@@ -115,9 +115,8 @@ export default function BrandPayments() {
       </Modal>
 
       <ReceiptModal 
-        open={!!selectedReceipt} 
+        receipt={selectedReceipt} 
         onClose={() => setSelectedReceipt(null)} 
-        data={selectedReceipt} 
       />
     </>
   );

@@ -52,7 +52,7 @@ export function LogisticsMap({ routes, hubs }: LogisticsMapProps) {
       mapContainerStyle={mapContainerStyle}
       zoom={11}
       center={center}
-      options={options}
+      options={options as any}
     >
       {/* Render Hubs */}
       {hubs.map((hub) => (

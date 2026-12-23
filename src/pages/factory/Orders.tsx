@@ -10,11 +10,11 @@ export default function FactoryOrders() {
   const { data } = useFactoryDashboard();
   const [view, setView] = useState<any | null>(null);
   const [cancel, setCancel] = useState<any | null>(null);
-  const [orders, setOrders] = useState(data?.orders ?? FACTORY_MOCK.orders);
+  const [orders, setOrders] = useState<any[]>(data?.orders ?? FACTORY_MOCK.orders);
 
   function doCancel() {
     if (!cancel) return;
-    setOrders((os) => os.map((o) => (o.id === cancel.id ? { ...o, status: "cancelled", eta: "—" } : o)));
+    setOrders((os: any[]) => os.map((o: any) => (o.id === cancel.id ? { ...o, status: "cancelled", eta: "—" } : o)));
   }
 
   type Row = (typeof orders)[number];

@@ -24,6 +24,10 @@ export default function AdminSettings() {
     }
   }, [settings]);
 
+  const handleUpdate = (key: string) => {
+    updateSetting({ key, value: localSettings[key] });
+  };
+
   if (!isSuper) {
     return (
       <div className="flex h-[60vh] flex-col items-center justify-center gap-4 text-center">
@@ -83,7 +87,6 @@ export default function AdminSettings() {
         eyebrow="System Control"
         title="Configuration Center"
         subtitle="Manage the global variables that power the Recovang ecosystem. Changes take effect instantly across all clusters."
-        icon={Settings2}
       />
 
       <div className="flex flex-col lg:flex-row gap-8">
